@@ -33,8 +33,8 @@ export const documentationSampleRegistry: Record<string, Record<string, Componen
   prebuilt: {
     breadcrumb: Samples.BreadcrumbSamples,
     "code-editor": Samples.CodeEditorSamples,
+    dropdown: Samples.DropdownSamples,
     "international-input": Samples.InternationalInputSamples,
     "notification-area": Samples.NotificationSamples,
-    "searchable-selector": Samples.SearchableSelectorSamples,
   },
 };

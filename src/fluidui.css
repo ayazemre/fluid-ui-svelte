@@ -212,7 +212,7 @@
   .fluid-draggable,
   .fluid-modal-panel,
   .fluid-notification,
-  .fluid-searchable-selector-trigger {
+  .fluid-dropdown-trigger {
     @apply transition-all;
   }
 
@@ -631,95 +631,95 @@
     @apply ml-2 shrink-0 text-neutral-400;
   }
 
-  /* Searchable Selector ------------ */
-  .fluid-searchable-selector {
+  /* Dropdown ------------ */
+  .fluid-dropdown {
     @apply inline-flex w-full;
   }
-  .fluid-searchable-selector-trigger {
+  .fluid-dropdown-trigger {
     @apply flex w-full items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-left transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800;
   }
-  .fluid-searchable-selector-disabled {
+  .fluid-dropdown-disabled {
     @apply pointer-events-none opacity-60;
   }
-  .fluid-searchable-selector-trigger-content {
+  .fluid-dropdown-trigger-content {
     @apply flex items-center gap-3 truncate;
   }
-  .fluid-searchable-selector-avatar {
+  .fluid-dropdown-avatar {
     @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white;
   }
-  .fluid-searchable-selector-avatar-framed {
+  .fluid-dropdown-avatar-framed {
     @apply overflow-hidden p-0;
   }
-  .fluid-searchable-selector-avatar-empty {
+  .fluid-dropdown-avatar-empty {
     @apply bg-neutral-100 font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400;
   }
-  .fluid-searchable-selector-avatar-image {
+  .fluid-dropdown-avatar-image {
     @apply h-8 w-8 rounded-full object-cover;
   }
-  .fluid-searchable-selector-avatar-color-0 {
+  .fluid-dropdown-avatar-color-0 {
     @apply bg-primary-500;
   }
-  .fluid-searchable-selector-avatar-color-1 {
+  .fluid-dropdown-avatar-color-1 {
     @apply bg-secondary-500;
   }
-  .fluid-searchable-selector-avatar-color-2 {
+  .fluid-dropdown-avatar-color-2 {
     @apply bg-success-500;
   }
-  .fluid-searchable-selector-avatar-color-3 {
+  .fluid-dropdown-avatar-color-3 {
     @apply bg-warning-500;
   }
-  .fluid-searchable-selector-avatar-color-4 {
+  .fluid-dropdown-avatar-color-4 {
     @apply bg-error-500;
   }
-  .fluid-searchable-selector-avatar-color-5 {
+  .fluid-dropdown-avatar-color-5 {
     @apply bg-info-500;
   }
-  .fluid-searchable-selector-avatar-color-6 {
+  .fluid-dropdown-avatar-color-6 {
     @apply bg-success-700;
   }
-  .fluid-searchable-selector-avatar-color-7 {
+  .fluid-dropdown-avatar-color-7 {
     @apply bg-warning-600;
   }
-  .fluid-searchable-selector-label {
+  .fluid-dropdown-label {
     @apply truncate text-sm font-medium text-neutral-900 dark:text-neutral-100;
   }
-  .fluid-searchable-selector-placeholder {
+  .fluid-dropdown-placeholder {
     @apply truncate text-sm text-neutral-500 dark:text-neutral-400;
   }
-  .fluid-searchable-selector-arrow {
+  .fluid-dropdown-arrow {
     @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-neutral-400;
   }
-  .fluid-searchable-selector-chevron {
+  .fluid-dropdown-chevron {
     @apply h-1.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current;
   }
-  .fluid-searchable-selector .fluid-anchored-overlay-float {
+  .fluid-dropdown .fluid-anchored-overlay-float {
     @apply flex w-[320px] flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-xl dark:border-neutral-700 dark:bg-neutral-900 z-50;
   }
-  .fluid-searchable-selector-search {
+  .fluid-dropdown-search {
     @apply rounded-md border border-neutral-200 px-3 py-2 text-sm dark:border-neutral-700;
   }
-  .fluid-searchable-selector-list {
+  .fluid-dropdown-list {
     @apply flex max-h-64 flex-col gap-0.5 overflow-y-auto;
   }
-  .fluid-searchable-selector-option {
+  .fluid-dropdown-option {
     @apply flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800;
   }
-  .fluid-searchable-selector-option-selected {
+  .fluid-dropdown-option-selected {
     @apply bg-neutral-100 font-medium dark:bg-neutral-800;
   }
-  .fluid-searchable-selector-option-label {
+  .fluid-dropdown-option-label {
     @apply flex-1 truncate text-sm text-neutral-800 dark:text-neutral-200;
   }
-  .fluid-searchable-selector-check {
+  .fluid-dropdown-check {
     @apply flex h-5 w-5 shrink-0 items-center justify-center text-primary-600;
   }
-  .fluid-searchable-selector-check-mark {
+  .fluid-dropdown-check-mark {
     @apply h-2.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current;
   }
-  .fluid-searchable-selector-empty {
+  .fluid-dropdown-empty {
     @apply flex flex-col items-center gap-2 py-8;
   }
-  .fluid-searchable-selector-empty-text {
+  .fluid-dropdown-empty-text {
     @apply text-sm text-neutral-500;
   }
 }

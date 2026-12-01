@@ -126,7 +126,7 @@ The table lists each layer, its import path, and its components. The documentati
 | ---------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Base       | `fluid-ui-svelte/base`       | Button, Canvas, Container, Form, Image, InputField, Label, Link, List, Table, Text                                                      |
 | Components | `fluid-ui-svelte/components` | Accordion, AnchoredOverlay, CalendarGrid, Carousel, Draggable, Drawer, Dropzone, ImageCrop, Modal, Page, Pagination, Switch, TimePicker |
-| Prebuilt   | `fluid-ui-svelte/prebuilt`   | Breadcrumb, CodeEditor, InternationalInput, NotificationArea, SearchableSelector                                                        |
+| Prebuilt   | `fluid-ui-svelte/prebuilt`   | Breadcrumb, CodeEditor, Dropdown, InternationalInput, NotificationArea                                                                  |
 
 ## Naming Conventions
 

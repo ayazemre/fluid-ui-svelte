@@ -1188,10 +1188,10 @@ const internationalInputCurrency = `<script>
   bind:selectedCountry
 />`;
 
-// --- Searchable Selector ---
+// --- Dropdown ---
 
-const searchableSelectorBasic = `<script>
-  import { SearchableSelector } from 'fluid-ui-svelte/prebuilt';
+const dropdownBasic = `<script>
+  import { Dropdown } from 'fluid-ui-svelte/prebuilt';
 
   const items = [
     { value: "emre", label: "Emre Ayaz", avatarText: "EA" },
@@ -1202,7 +1202,7 @@ const searchableSelectorBasic = `<script>
   let selectedValue = $state("emre");
 </script>
 
-<SearchableSelector
+<Dropdown
   id="user-selector"
   {items}
   bind:selectedValue
@@ -1210,8 +1210,8 @@ const searchableSelectorBasic = `<script>
   searchPlaceholder="Search users..."
 />`;
 
-const searchableSelectorImages = `<script>
-  import { SearchableSelector } from 'fluid-ui-svelte/prebuilt';
+const dropdownImages = `<script>
+  import { Dropdown } from 'fluid-ui-svelte/prebuilt';
 
   const items = [
     { value: "emre", label: "Emre Ayaz", avatarImage: "https://picsum.photos/id/1011/100/100" },
@@ -1221,7 +1221,7 @@ const searchableSelectorImages = `<script>
   let selectedValue = $state();
 </script>
 
-<SearchableSelector
+<Dropdown
   id="user-selector-images"
   {items}
   bind:selectedValue
@@ -1408,8 +1408,8 @@ export const codeEditorContents = {
   pageBasic,
   pageMetadata,
   paginationBasic,
-  searchableSelectorBasic,
-  searchableSelectorImages,
+  dropdownBasic,
+  dropdownImages,
   switchBasic,
   switchDisabled,
   tableStandard,

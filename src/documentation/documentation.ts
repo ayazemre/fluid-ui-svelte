@@ -1598,6 +1598,61 @@ export const documentationRegistry = {
       ],
       title: "Fluid UI - Code Editor",
     },
+    dropdown: {
+      description:
+        "A dropdown with circle avatar, name, and double arrow trigger. Optional search filters items by label or value and shows avatar initials or image.",
+      props: [
+        {
+          default: "required",
+          description: "The unique identifier for the selector wrapper.",
+          prop: "id",
+          type: "string",
+        },
+        {
+          default: "required",
+          description: "Array of selectable items with value, label, and optional avatarText or avatarImage.",
+          prop: "items",
+          type: "Array<{ value: string; label: string; avatarText?: string; avatarImage?: string }>",
+        },
+        {
+          default: "undefined",
+          description: "The selected item value. Supports $bindable.",
+          prop: "selectedValue",
+          type: "string | undefined",
+        },
+        {
+          default: "'Select an option'",
+          description: "Placeholder when no item is selected.",
+          prop: "placeholder",
+          type: "string",
+        },
+        {
+          default: "true",
+          description: "Shows the search input in the dropdown. Set to false to show only the item list.",
+          prop: "searchable",
+          type: "boolean",
+        },
+        {
+          default: "'Search...'",
+          description: "Placeholder for the search input. Used only when searchable is true.",
+          prop: "searchPlaceholder",
+          type: "string",
+        },
+        {
+          default: "false",
+          description: "Whether the selector is disabled.",
+          prop: "disabled",
+          type: "boolean",
+        },
+        {
+          default: "''",
+          description: "User-defined variant name, added to the root element. Style it with a CSS rule that starts from the root.",
+          prop: "variant",
+          type: "string",
+        },
+      ],
+      title: "Fluid UI - Dropdown",
+    },
     "international-input": {
       description:
         "A universal international input component featuring a country flag dropdown and mode-based format placeholders for phone numbers, timezones, country codes, and currencies.",
@@ -1702,55 +1757,6 @@ export const documentationRegistry = {
         },
       ],
       title: "Fluid UI - Notification Area",
-    },
-    "searchable-selector": {
-      description:
-        "A searchable dropdown selector with circle avatar, name, and double arrow trigger. Filters items by label or value and shows avatar initials or image.",
-      props: [
-        {
-          default: "required",
-          description: "The unique identifier for the selector wrapper.",
-          prop: "id",
-          type: "string",
-        },
-        {
-          default: "required",
-          description: "Array of selectable items with value, label, and optional avatarText or avatarImage.",
-          prop: "items",
-          type: "Array<{ value: string; label: string; avatarText?: string; avatarImage?: string }>",
-        },
-        {
-          default: "undefined",
-          description: "The selected item value. Supports $bindable.",
-          prop: "selectedValue",
-          type: "string | undefined",
-        },
-        {
-          default: "'Select an option'",
-          description: "Placeholder when no item is selected.",
-          prop: "placeholder",
-          type: "string",
-        },
-        {
-          default: "'Search...'",
-          description: "Placeholder for the search input.",
-          prop: "searchPlaceholder",
-          type: "string",
-        },
-        {
-          default: "false",
-          description: "Whether the selector is disabled.",
-          prop: "disabled",
-          type: "boolean",
-        },
-        {
-          default: "''",
-          description: "User-defined variant name, added to the root element. Style it with a CSS rule that starts from the root.",
-          prop: "variant",
-          type: "string",
-        },
-      ],
-      title: "Fluid UI - Searchable Selector",
     },
   },
 };

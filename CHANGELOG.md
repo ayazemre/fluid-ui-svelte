@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-01
+
+### Added
+
+- `Dropdown` accepts a `searchable` prop, default `true`. Set it to `false` to hide the search input and show only the item list. With search hidden, the list ignores any query.
+
+### Changed
+
+- Breaking: the `SearchableSelector` prebuilt component is renamed to `Dropdown`. Import `Dropdown` from `fluid-ui-svelte/prebuilt`. Its CSS classes change from `fluid-searchable-selector-*` to `fluid-dropdown-*`.
+
 ## [0.7.1] - 2026-11-21
 
 ### Added
