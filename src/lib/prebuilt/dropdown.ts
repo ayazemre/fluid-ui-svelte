@@ -1,11 +1,11 @@
-export type SearchableSelectorItem = {
+export type DropdownItem = {
   avatarImage?: string;
   avatarText?: string;
   label: string;
   value: string;
 };
 
-export function getSearchableSelectorInitials(label: string, avatarText?: string): string {
+export function getDropdownInitials(label: string, avatarText?: string): string {
   if (avatarText !== undefined && avatarText.trim() !== "") {
     return avatarText.trim().slice(0, 2).toUpperCase();
   }
@@ -22,17 +22,14 @@ export function getSearchableSelectorInitials(label: string, avatarText?: string
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
-export function getSelectedSearchableSelectorItem(
-  items: Array<SearchableSelectorItem>,
-  selectedValue: string | undefined,
-): SearchableSelectorItem | undefined {
+export function getSelectedDropdownItem(items: Array<DropdownItem>, selectedValue: string | undefined): DropdownItem | undefined {
   if (selectedValue === undefined || selectedValue === "") {
     return undefined;
   }
   return items.find((item) => item.value === selectedValue);
 }
 
-export function filterSearchableSelectorItems(items: Array<SearchableSelectorItem>, searchQuery: string): Array<SearchableSelectorItem> {
+export function filterDropdownItems(items: Array<DropdownItem>, searchQuery: string): Array<DropdownItem> {
   const normalizedQuery = searchQuery.trim().toLowerCase();
   if (normalizedQuery === "") {
     return items;
@@ -46,20 +43,20 @@ export function filterSearchableSelectorItems(items: Array<SearchableSelectorIte
   });
 }
 
-export function getSearchableSelectorAvatarBackground(label: string): string {
+export function getDropdownAvatarBackground(label: string): string {
   let hash = 0;
   for (let index = 0; index < label.length; index++) {
     hash = label.charCodeAt(index) + ((hash << 5) - hash);
   }
   const colors = [
-    "fluid-searchable-selector-avatar-color-0",
-    "fluid-searchable-selector-avatar-color-1",
-    "fluid-searchable-selector-avatar-color-2",
-    "fluid-searchable-selector-avatar-color-3",
-    "fluid-searchable-selector-avatar-color-4",
-    "fluid-searchable-selector-avatar-color-5",
-    "fluid-searchable-selector-avatar-color-6",
-    "fluid-searchable-selector-avatar-color-7",
+    "fluid-dropdown-avatar-color-0",
+    "fluid-dropdown-avatar-color-1",
+    "fluid-dropdown-avatar-color-2",
+    "fluid-dropdown-avatar-color-3",
+    "fluid-dropdown-avatar-color-4",
+    "fluid-dropdown-avatar-color-5",
+    "fluid-dropdown-avatar-color-6",
+    "fluid-dropdown-avatar-color-7",
   ];
   const colorIndex = Math.abs(hash) % colors.length;
   return colors[colorIndex];

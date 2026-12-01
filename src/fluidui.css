@@ -1,9 +1,10 @@
-@layer theme, base, fluid, components, utilities;
+@layer theme, base, fluid-ui, utilities, overrides, tokens, variants;
 
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Theme tokens. Edit these to change the palette and the font. */
 @theme {
   --font-family-sans: "Inter", sans-serif;
   --color-*: initial;
@@ -107,11 +108,8 @@
   --color-error-950: #450a0a;
 }
 
-@layer fluid {
-  /* ==========================================================================
-     BASE LAYER STYLES
-     ========================================================================== */
-
+/* Do not edit. These are the library defaults. Component overrides go in the overrides layer, variants go in the variants layer, and token values go in the tokens layer. */
+@layer fluid-ui {
   /* Shared transition for base elements ----- */
   .fluid-button,
   .fluid-canvas,
@@ -209,17 +207,12 @@
     @apply text-neutral-950 dark:text-neutral-50;
   }
 
-  /* ==========================================================================
-     COMPONENT LAYER STYLES
-     Complex UI elements composed from the Base Layer.
-     ========================================================================== */
-
   /* Shared transition for component elements ----- */
   .fluid-drawer-panel,
   .fluid-draggable,
   .fluid-modal-panel,
   .fluid-notification,
-  .fluid-searchable-selector-trigger {
+  .fluid-dropdown-trigger {
     @apply transition-all;
   }
 
@@ -284,65 +277,46 @@
     @apply snap-start;
   }
 
-  /* Code Block ---------------------- */
-  .fluid-code-block {
-    @apply flex flex-col overflow-auto rounded-md bg-neutral-200 py-2 font-mono text-sm text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300;
+  /* Code Editor ---------------------- */
+  .fluid-code-editor {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] overflow-auto rounded-md bg-neutral-200 py-2 font-mono text-sm text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300;
   }
-  .fluid-code-block-row {
-    @apply flex items-start gap-2;
+  .fluid-code-editor-row {
+    @apply grid col-span-full grid-cols-subgrid *:only:col-span-full;
   }
-  .fluid-code-block-index {
-    @apply sticky left-0 z-1 min-w-10 shrink-0 border-r border-neutral-500 bg-neutral-200 px-2 text-right text-neutral-500 select-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-500;
+  .fluid-code-editor-index {
+    @apply sticky left-0 z-1 flex gap-2 border-r border-neutral-500 bg-neutral-200 px-2 text-neutral-500 select-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-500;
   }
-  .fluid-code-block-content {
-    @apply flex min-w-0 flex-1 flex-col px-4;
+  .fluid-code-editor-marker {
+    @apply w-[1ch] flex-none text-center;
   }
-  .fluid-code-block-actions {
-    @apply flex shrink-0 items-center gap-1 px-2;
+  .fluid-code-editor-number {
+    @apply flex-1 text-right whitespace-pre;
   }
-  .fluid-code-token-attribute {
-    @apply text-[#0284c7] dark:text-[#38bdf8];
+  .fluid-code-editor-content {
+    @apply flex min-w-0 items-start px-4;
   }
-  .fluid-code-token-comment {
-    @apply text-[#737373] italic;
+  .fluid-code-editor-actions {
+    @apply ml-auto flex h-[1lh] shrink-0 items-center gap-1 pl-2 select-none;
   }
-  .fluid-code-token-delimiter {
-    @apply text-[#404040] dark:text-[#d4d4d4];
+  .fluid-code-editor-text {
+    @apply text-current transition-none dark:text-current;
   }
-  .fluid-code-token-keyword {
-    @apply text-[#9333ea] dark:text-[#c084fc];
+  .fluid-code-editor-row-editable {
+    @apply relative cursor-text;
   }
-  .fluid-code-token-number {
-    @apply text-[#db2777] dark:text-[#f472b6];
+  .fluid-code-editor-row-editable::after {
+    @apply pointer-events-none absolute inset-0 content-[''];
   }
-  .fluid-code-token-string {
-    @apply text-[#d97706] dark:text-[#fcd34d];
+  .fluid-code-editor-row-editable:hover::after {
+    @apply bg-neutral-950/5 dark:bg-white/10;
   }
-  .fluid-code-token-tag {
-    @apply text-[#dc2626] dark:text-[#f87171];
+  .fluid-code-editor-editable {
+    @apply outline-none focus-visible:outline-1 focus-visible:outline-offset-1;
   }
-  .fluid-code-token-type {
-    @apply text-[#16a34a] dark:text-[#4ade80];
+  .fluid-code-editor-input {
+    @apply h-[1lh] min-w-0 flex-1 rounded-none bg-transparent p-0 outline-none focus:outline-none dark:bg-transparent dark:text-neutral-300;
   }
-  .fluid-code-token-variable {
-    @apply text-[#0891b2] dark:text-[#22d3ee];
-  }
-  .fluid-code-diff-added-gutter {
-    @apply text-[#1a7f37] dark:text-[#3fb950];
-  }
-  .fluid-code-diff-added-row {
-    @apply bg-[#e6ffec] dark:bg-[#12261c];
-  }
-  .fluid-code-diff-gap {
-    @apply text-[#737373] italic;
-  }
-  .fluid-code-diff-removed-gutter {
-    @apply text-[#d1242c] dark:text-[#f85149];
-  }
-  .fluid-code-diff-removed-row {
-    @apply bg-[#ffebe9] dark:bg-[#2c1618];
-  }
-
   /* Drawer -------------------------- */
   .fluid-drawer {
     @apply fixed inset-0 z-10 bg-black/30 backdrop-blur-sm;
@@ -421,7 +395,7 @@
     @apply flex items-stretch gap-1.5;
   }
   .fluid-time-picker-column {
-    @apply flex max-h-48 w-12 flex-col gap-1 overflow-y-auto px-0.5 [scrollbar-width:thin];
+    @apply flex max-h-48 w-12 flex-col gap-1 overflow-y-auto px-0.5 scrollbar-thin;
   }
   .fluid-time-picker-cell {
     @apply flex h-8 w-full items-center justify-center rounded-md text-xs text-neutral-700 transition-colors dark:text-neutral-200;
@@ -657,95 +631,95 @@
     @apply ml-2 shrink-0 text-neutral-400;
   }
 
-  /* Searchable Selector ------------ */
-  .fluid-searchable-selector {
+  /* Dropdown ------------ */
+  .fluid-dropdown {
     @apply inline-flex w-full;
   }
-  .fluid-searchable-selector-trigger {
+  .fluid-dropdown-trigger {
     @apply flex w-full items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-left transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800;
   }
-  .fluid-searchable-selector-disabled {
+  .fluid-dropdown-disabled {
     @apply pointer-events-none opacity-60;
   }
-  .fluid-searchable-selector-trigger-content {
+  .fluid-dropdown-trigger-content {
     @apply flex items-center gap-3 truncate;
   }
-  .fluid-searchable-selector-avatar {
+  .fluid-dropdown-avatar {
     @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white;
   }
-  .fluid-searchable-selector-avatar-framed {
+  .fluid-dropdown-avatar-framed {
     @apply overflow-hidden p-0;
   }
-  .fluid-searchable-selector-avatar-empty {
+  .fluid-dropdown-avatar-empty {
     @apply bg-neutral-100 font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400;
   }
-  .fluid-searchable-selector-avatar-image {
+  .fluid-dropdown-avatar-image {
     @apply h-8 w-8 rounded-full object-cover;
   }
-  .fluid-searchable-selector-avatar-color-0 {
+  .fluid-dropdown-avatar-color-0 {
     @apply bg-primary-500;
   }
-  .fluid-searchable-selector-avatar-color-1 {
-    @apply bg-[#8b5cf6];
+  .fluid-dropdown-avatar-color-1 {
+    @apply bg-secondary-500;
   }
-  .fluid-searchable-selector-avatar-color-2 {
-    @apply bg-[#10b981];
+  .fluid-dropdown-avatar-color-2 {
+    @apply bg-success-500;
   }
-  .fluid-searchable-selector-avatar-color-3 {
-    @apply bg-[#f59e0b];
+  .fluid-dropdown-avatar-color-3 {
+    @apply bg-warning-500;
   }
-  .fluid-searchable-selector-avatar-color-4 {
-    @apply bg-[#f43f5e];
+  .fluid-dropdown-avatar-color-4 {
+    @apply bg-error-500;
   }
-  .fluid-searchable-selector-avatar-color-5 {
-    @apply bg-[#0ea5e9];
+  .fluid-dropdown-avatar-color-5 {
+    @apply bg-info-500;
   }
-  .fluid-searchable-selector-avatar-color-6 {
-    @apply bg-[#14b8a6];
+  .fluid-dropdown-avatar-color-6 {
+    @apply bg-success-700;
   }
-  .fluid-searchable-selector-avatar-color-7 {
-    @apply bg-[#f97316];
+  .fluid-dropdown-avatar-color-7 {
+    @apply bg-warning-600;
   }
-  .fluid-searchable-selector-label {
+  .fluid-dropdown-label {
     @apply truncate text-sm font-medium text-neutral-900 dark:text-neutral-100;
   }
-  .fluid-searchable-selector-placeholder {
+  .fluid-dropdown-placeholder {
     @apply truncate text-sm text-neutral-500 dark:text-neutral-400;
   }
-  .fluid-searchable-selector-arrow {
+  .fluid-dropdown-arrow {
     @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-neutral-400;
   }
-  .fluid-searchable-selector-chevron {
+  .fluid-dropdown-chevron {
     @apply h-1.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current;
   }
-  .fluid-searchable-selector .fluid-anchored-overlay-float {
+  .fluid-dropdown .fluid-anchored-overlay-float {
     @apply flex w-[320px] flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-xl dark:border-neutral-700 dark:bg-neutral-900 z-50;
   }
-  .fluid-searchable-selector-search {
+  .fluid-dropdown-search {
     @apply rounded-md border border-neutral-200 px-3 py-2 text-sm dark:border-neutral-700;
   }
-  .fluid-searchable-selector-list {
+  .fluid-dropdown-list {
     @apply flex max-h-64 flex-col gap-0.5 overflow-y-auto;
   }
-  .fluid-searchable-selector-option {
+  .fluid-dropdown-option {
     @apply flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800;
   }
-  .fluid-searchable-selector-option-selected {
+  .fluid-dropdown-option-selected {
     @apply bg-neutral-100 font-medium dark:bg-neutral-800;
   }
-  .fluid-searchable-selector-option-label {
+  .fluid-dropdown-option-label {
     @apply flex-1 truncate text-sm text-neutral-800 dark:text-neutral-200;
   }
-  .fluid-searchable-selector-check {
+  .fluid-dropdown-check {
     @apply flex h-5 w-5 shrink-0 items-center justify-center text-primary-600;
   }
-  .fluid-searchable-selector-check-mark {
+  .fluid-dropdown-check-mark {
     @apply h-2.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current;
   }
-  .fluid-searchable-selector-empty {
+  .fluid-dropdown-empty {
     @apply flex flex-col items-center gap-2 py-8;
   }
-  .fluid-searchable-selector-empty-text {
+  .fluid-dropdown-empty-text {
     @apply text-sm text-neutral-500;
   }
 }

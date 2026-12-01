@@ -6,19 +6,13 @@ export const documentationSidebarGroups: Array<DocumentationNavigationGroup> = [
     label: "Introduction",
     links: [
       { label: "Getting Started", slug: "getting-started", url: "/documentation/getting-started" },
-      { label: "Conventions", slug: "conventions", url: "/documentation/conventions" },
+      { label: "Cookbook", slug: "cookbook", url: "/documentation/cookbook" },
     ],
   },
   { id: "base", label: "Base", links: buildCategoryLinks("base", documentationRegistry.base) },
   { id: "components", label: "Components", links: buildCategoryLinks("components", documentationRegistry.components) },
   { id: "prebuilt", label: "Prebuilt", links: buildCategoryLinks("prebuilt", documentationRegistry.prebuilt) },
 ];
-
-export const documentationLlmGuideLink: DocumentationNavigationLink = {
-  label: "LLM Guide",
-  slug: "llm-guide",
-  url: "/llm-protocol",
-};
 
 export const documentationCategoryLabels: Record<string, string> = {
   base: "Base Layer",
