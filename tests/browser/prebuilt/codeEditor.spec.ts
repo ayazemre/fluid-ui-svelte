@@ -74,11 +74,16 @@ test.describe("Prebuilt Elements E2E Tests", () => {
     const fullyAddedRowElement = condensedDifferenceContainer.locator(".fluid-code-editor-row", { hasText: "showRecoveryHint = true" });
     await expect(fullyAddedRowElement.locator(".fluid-code-editor-marker")).toHaveText("+");
 
-    // A partially changed line shows no marker and no line number, only the highlighted characters
-    const partiallyChangedRowElement = condensedDifferenceContainer.locator(".fluid-code-editor-row", { hasText: "$state('Ada');" });
-    await expect(partiallyChangedRowElement.locator(".fluid-code-editor-marker")).toHaveText("");
-    await expect(partiallyChangedRowElement.locator(".fluid-code-editor-number")).toHaveText("");
-    await expect(partiallyChangedRowElement.locator(".fluid-code-difference-changed-removed-text")).toHaveCount(1);
+    // A partially changed line shows no marker and no line number. The sample only inserts " Lovelace", so the
+    // removed line has no changed characters to highlight and the added line highlights the inserted text
+    const partiallyRemovedRowElement = condensedDifferenceContainer.locator(".fluid-code-editor-row", { hasText: "$state('Ada');" });
+    await expect(partiallyRemovedRowElement.locator(".fluid-code-editor-marker")).toHaveText("");
+    await expect(partiallyRemovedRowElement.locator(".fluid-code-editor-number")).toHaveText("");
+    await expect(partiallyRemovedRowElement.locator(".fluid-code-difference-changed-removed-text")).toHaveCount(0);
+
+    const partiallyAddedRowElement = condensedDifferenceContainer.locator(".fluid-code-editor-row", { hasText: "$state('Ada Lovelace');" });
+    await expect(partiallyAddedRowElement.locator(".fluid-code-editor-marker")).toHaveText("");
+    await expect(partiallyAddedRowElement.locator(".fluid-code-difference-changed-added-text")).toContainText("Lovelace");
   });
 
   test("CodeEditor Highlights Changed Characters Inside Paired Lines", async ({ page }) => {
